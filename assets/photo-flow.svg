@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 700 328" width="700" height="328" role="img" aria-labelledby="title desc">
+  <title id="title">One photo, one test, one TDD cycle</title>
+  <desc id="desc">Opening the photo should show Lake. The test finds N/A, passes after the label is fixed, and still passes after refactoring.</desc>
+  <defs>
+    <linearGradient id="panel" x2="1" y2="1">
+      <stop stop-color="#1c2b4c"/><stop offset="1" stop-color="#0c1427"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#6458c5"/><stop offset=".46" stop-color="#df83ac"/>
+      <stop offset=".8" stop-color="#ffb283"/><stop offset="1" stop-color="#ffe7ad"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#ffce9d"/><stop offset=".23" stop-color="#7bc8ce"/>
+      <stop offset=".68" stop-color="#2697b4"/><stop offset="1" stop-color="#196085"/>
+    </linearGradient>
+    <clipPath id="card"><rect width="232" height="280" rx="16"/></clipPath>
+    <path id="pine" d="M0 0l-6 18h3l-7 14h5l-8 16h26L5 32h5L3 18h3Z"/>
+    <path id="tick" d="m-8 0 5 5 11-11" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #f2f6ff }
+    .step { font-size: 25px; font-weight: 700; letter-spacing: -.5px; fill: currentColor }
+    .action { font-size: 21px }
+    .ring { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 145; opacity: 0 }
+    .before { opacity: 0 }
+    /* The default frame shows the completed example, including in static viewers. */
+    @media (prefers-reduced-motion: no-preference) {
+      .ring { animation: trace 12s linear infinite }
+      .red .ring { animation-delay: 3s }
+      .green .ring { animation-delay: 6s }
+      .refactor .ring { animation-delay: 9s }
+      .before { animation: before 12s infinite }
+      .after { animation: after 12s infinite }
+      .failure { animation: failure 12s infinite }
+      .boat { animation: drift 12s ease-in-out infinite }
+      @keyframes trace {
+        0% { stroke-dashoffset: 145; opacity: 1 }
+        23% { stroke-dashoffset: 0; opacity: 1 }
+        26%, 100% { stroke-dashoffset: 0; opacity: 0 }
+      }
+      @keyframes before { 0%, 49% { opacity: 1 } 51%, 98% { opacity: 0 } 100% { opacity: 1 } }
+      @keyframes after { 0%, 50% { opacity: 0 } 52%, 97% { opacity: 1 } 99%, 100% { opacity: 0 } }
+      @keyframes failure { 0%, 24% { opacity: 0 } 26%, 49% { opacity: 1 } 51%, 100% { opacity: 0 } }
+      @keyframes drift { 0%, 100% { transform: translateX(-6px) } 50% { transform: translateX(6px) } }
+    }
+    #still:target * { animation: none }
+  </style>
+  <rect width="700" height="328" rx="20" fill="url(#panel)"/>
+  <rect x=".5" y=".5" width="699" height="327" rx="19.5" stroke="#ffffff" stroke-opacity=".14" fill="none"/>
+
+  <!-- The illustrated screen stays in place while the title changes. -->
+  <g transform="translate(24 24)">
+    <g clip-path="url(#card)">
+      <rect width="232" height="280" fill="#fff"/>
+      <rect width="232" height="128" fill="url(#sky)"/>
+      <circle cx="153" cy="76" r="49" fill="#ffd08a" opacity=".15"/>
+      <circle cx="153" cy="76" r="37" fill="#ffdc97" opacity=".3"/>
+      <circle cx="153" cy="76" r="26" fill="#fff3bc"/>
+      <path fill="#fff" opacity=".54" d="M0 44h44l7 2H0Zm30-6h40l10 2H25Zm143 5h59v2h-68Zm-3 18h49l-8 2h-45Z"/>
+      <path fill="#a375aa" d="M0 120 34 72l22 12 12-8 20 13 24-17 37 27 37-25 9 3 37-20v77H0Z"/>
+      <path fill="#555698" d="m0 84 25-16 10 3 24-27 8 9 7 1 42 42 27 15 30-10 41-42 18 16v64H0Z"/>
+      <path fill="#ffded5" d="m35 71 24-27 8 9 7 1 25 25-20-12 4 10-21-18-5 10-2-8Zm157 11 22-23 18 16-13-6-4 8-3-8Z"/>
+      <path fill="#37457b" d="m0 87 24-11 38 28 27-10 48 22 36-9 24-17 35-8v56H0Z"/>
+      <path fill="#26375e" d="M0 91q18 0 41 17l34 6 42 13h48l31-14 36-10v31H0Z"/>
+      <path fill="url(#water)" d="M0 124h232v76H0Z"/>
+      <path fill="#ffe0af" d="M125 125h56l-14 2h-39Zm8 5h37l-23 3Zm-12 6h43l-28 2Zm29 6h21l-16 2Zm-20 5h29l-14 2Zm18 7h20l-8 2Z"/>
+      <path fill="#115174" d="m0 108 60 17 25 3-20 2 7 2-72 6Zm232 8-33 4-24 6 15 3-6 1 48 4Z"/>
+      <path fill="#c7faff" opacity=".64" d="m25 142 64-2-32 3Zm122 30 65-2-15 2Zm-75 8h53l-20 2Zm111-36h27l-8 2Zm-54 19h43l-22 2Zm-90 2h40l-22 2Z"/>
+      <g class="boat">
+        <path fill="#fef5d9" d="M113 129v24H98Zm3 6 10 18h-10Z"/>
+        <path fill="#122b4c" d="M95 155h35l-6 5h-22Z"/>
+        <path fill="#fff" opacity=".53" d="M84 161h42l-14 2Zm18 5h19l-10 2Z"/>
+      </g>
+      <g fill="#122642">
+        <path d="M0 139q34 6 66 49l39 12H0Zm232 9-28 14-14 20-48 18h90Z"/>
+        <use href="#pine" transform="translate(9 63) scale(2.12)"/>
+        <use href="#pine" transform="translate(34 94) scale(1.62)"/>
+        <use href="#pine" transform="translate(54 135) scale(1.1)"/>
+        <use href="#pine" transform="translate(224 85) scale(2)"/>
+        <use href="#pine" transform="translate(204 123) scale(1.26)"/>
+        <use href="#pine" transform="translate(184 149) scale(.86)"/>
+      </g>
+      <text x="18" y="227" style="fill:#536278;font-size:16px;font-weight:650;letter-spacing:1.8px">PHOTO TITLE</text>
+      <g class="before">
+        <text x="17" y="263" style="fill:#92263c;font-size:33px;font-weight:700">N/A</text>
+        <g class="failure">
+          <circle cx="193" cy="241" r="20" fill="#fee2e5"/>
+          <path stroke="#af2141" stroke-width="4" stroke-linecap="round" d="m186 234 14 14m0-14-14 14"/>
+        </g>
+      </g>
+      <g class="after">
+        <text x="17" y="263" style="fill:#10314a;font-size:33px;font-weight:700">Lake</text>
+        <circle cx="193" cy="241" r="20" fill="#caf5e4"/>
+        <use href="#tick" transform="translate(193 241) scale(1.2)" color="#006547"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- A ring traces the current step, leaving all four outcomes readable. -->
+  <path d="M307 54v220" stroke="#506383" stroke-width="2" stroke-dasharray="3 5"/>
+  <g transform="translate(307 53)" color="#ffd394">
+    <circle class="ring" r="23"/>
+    <circle r="18" fill="#473e3b"/>
+    <path stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" fill="none" d="M-10-8h20V5H0l-6 5V5h-4Z"/>
+    <text class="step" x="39" y="-3">Define Behavior</text>
+    <text class="action" x="39" y="24">Show “Lake” when opened.</text>
+  </g>
+  <g class="red" transform="translate(307 127)" color="#ff8797">
+    <circle class="ring" r="23"/>
+    <circle r="18" fill="#4b293c"/>
+    <path stroke="currentColor" stroke-width="3.5" stroke-linecap="round" d="m-6-6 12 12m0-12-12 12"/>
+    <text class="step" x="39" y="-3">Red</text>
+    <text class="action" x="39" y="24">Expected “Lake”, got “N/A”.</text>
+  </g>
+  <g class="green" transform="translate(307 201)" color="#59e5b2">
+    <circle class="ring" r="23"/>
+    <circle r="18" fill="#143f40"/>
+    <use href="#tick"/>
+    <text class="step" x="39" y="-3">Green</text>
+    <text class="action" x="39" y="24">Fix the label. Test passes.</text>
+  </g>
+  <g class="refactor" transform="translate(307 275)" color="#98b9ff">
+    <circle class="ring" r="23"/>
+    <circle r="18" fill="#24365d"/>
+    <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M-9-2A9 9 0 0 1 7-5l2 3m0-6v6H3M9 2A9 9 0 0 1-7 5l-2-3m0 6V2h6"/>
+    <text class="step" x="39" y="-3">Refactor</text>
+    <text class="action" x="39" y="24">Clean up. Same test passes.</text>
+  </g>
+</svg>
